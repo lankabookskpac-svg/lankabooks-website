@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Store Catalog | Lankabooks.lk</title>
+  <meta name="description" content="Browse Sri Lanka's largest online catalog of books. Filter by Novels, BL novels, Self Help, Wattpad, Study Materials, Child Books, and more. Find your perfect read today.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#f47b20',
+              green: '#009e49',
+              red: '#e31b23',
+              yellow: '#fff200',
+              slate: '#0f172a',
+              charcoal: '#1e242b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- TOP MARQUEE TICKER BAR -->
+  <div class="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green text-slate-950 text-xs font-bold py-2 overflow-hidden shadow-sm relative z-50">
+    <div class="flex whitespace-nowrap animate-[marquee_25s_linear_infinite] gap-12 select-none">
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <!-- Tier 1: Logo & Actions -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-150 dark:border-slate-800 border-opacity-40">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-black font-heading tracking-wider bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent group-hover:from-brand-orange group-hover:to-brand-orange transition-all">LANKABOOKS.LK</span>
+            <span class="text-[8px] font-bold text-brand-orange dark:text-brand-yellow leading-none tracking-widest">SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Live Search Bar (Desktop) -->
+          <div class="hidden md:block w-64 relative">
+            <input type="text" placeholder="Search books, authors..." class="global-search-input w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-100 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 absolute left-3.5 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400 transition-colors" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 117.07 0 5 5 0 01-7.07 0z" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Shopping Cart Icon -->
+          <a href="checkout.html" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-655 dark:text-slate-350 transition-colors relative" aria-label="Shopping Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-count" class="absolute top-0 right-0 bg-brand-orange text-white text-[9px] font-black h-4.5 w-4.5 flex items-center justify-center rounded-full shadow hidden">0</span>
+          </a>
+
+          <!-- Mobile Menu Drawer Toggle -->
+          <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-705 transition-colors" aria-label="Open Navigation Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 2: Unified Navigation row -->
+    <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-6 h-10 font-bold text-xs uppercase tracking-wider text-slate-650 dark:text-slate-400">
+        <a href="index.html" class="hover:text-brand-orange transition-colors">Home</a>
+        <a href="shop.html" class="text-brand-orange font-black transition-colors">Shop</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu (Slide-in) -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end translate-x-full transition-transform duration-300">
+    <div class="w-80 max-w-[85vw] bg-white dark:bg-slate-900 h-full p-6 shadow-2xl flex flex-col gap-6">
+      
+      <!-- Top header of drawer -->
+      <div class="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-4">
+        <span class="text-lg font-black font-heading text-slate-800 dark:text-slate-100">NAVIGATION</span>
+        <button id="close-mobile-menu" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="relative w-full">
+        <input type="text" placeholder="Search books, authors..." class="global-search-input w-full pl-10 pr-4 py-2.5 text-sm bg-slate-100 dark:bg-slate-800 border-0 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-orange text-slate-800 dark:text-slate-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3.5 top-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex flex-col gap-4 font-bold text-lg">
+        <a href="index.html" class="hover:text-brand-orange pl-2 transition-colors">Home</a>
+        <a href="shop.html" class="text-brand-orange border-l-4 border-brand-orange pl-2">Shop Catalog</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange pl-2 transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange pl-2 transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange pl-2 transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange pl-2 transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange pl-2 transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange pl-2 transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange pl-2 transition-colors">Contact</a>
+      </nav>
+
+      <div class="mt-auto border-t border-slate-150 dark:border-slate-800 pt-6 flex flex-col gap-4">
+        <a href="https://wa.me/94771234567" target="_blank" class="flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-3.5 rounded-xl justify-center transition-colors">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.579 1.966 14.12 .94 11.516.94c-5.44 0-9.866 4.372-9.87 9.802 0 1.63.463 3.224 1.34 4.625l-.997 3.637 3.754-.972zm12.115-6.522c-.29-.146-1.728-.844-1.995-.941-.266-.097-.46-.146-.654.146-.193.291-.748.941-.918 1.135-.17.194-.339.218-.63.073-.29-.147-1.222-.445-2.327-1.417-.86-.757-1.44-1.692-1.609-1.983-.17-.29-.018-.448.127-.592.13-.13.29-.34.436-.509.145-.17.193-.291.29-.485.097-.194.048-.364-.025-.509-.072-.146-.654-1.552-.895-2.133-.235-.568-.475-.491-.654-.5-.169-.009-.363-.01-.557-.01-.194 0-.509.072-.775.364-.266.291-1.018.994-1.018 2.423 0 1.43 1.042 2.812 1.187 3.006.145.194 2.052 3.12 4.97 4.368.694.298 1.236.475 1.658.608.698.22 1.334.19 1.838.115.56-.084 1.728-.696 1.97-.1.368.243.606 2.378.436.267-.17.193-.34.29-.485z"/>
+          </svg>
+          WhatsApp Support
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN CATALOG CONTENT -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col gap-6">
+      
+      <!-- Top banner of catalog -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-8 text-white border border-slate-800 shadow relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-orange/10 to-transparent pointer-events-none"></div>
+        <h1 class="text-3xl sm:text-4xl font-black font-heading mb-2">Explore the Bookstore</h1>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-xl">Find all your favorite novels, academic resources, child literature, Wattpad stories, and 18+ novels in one location. Safe LKR transaction with Cash on Delivery.</p>
+      </div>
+
+      <!-- Filters & Catalog Grid layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- SIDEBAR FILTERS PANEL (lg:col-span-3) -->
+        <aside class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-150 dark:border-slate-800 shadow-sm sticky top-24 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+            <span class="font-black font-heading text-slate-800 dark:text-white uppercase tracking-wider text-sm flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              Filters
+            </span>
+            <button id="reset-filters-btn" class="text-xs font-bold text-brand-orange hover:text-amber-600 transition-colors">Reset All</button>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            
+            <!-- Search Inside Filters -->
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2.5">Keyword Search</label>
+              <div class="relative">
+                <input type="text" id="filter-search" placeholder="Book, author, ISBN..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-100 font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Categories Checkbox Checklist -->
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Categories</label>
+              <div class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1" id="filter-categories-checkboxes">
+                <!-- Populated dynamically to ensure exact match with list -->
+              </div>
+            </div>
+
+            <!-- Language Filter -->
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Language</label>
+              <div class="flex flex-col gap-2">
+                <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input type="checkbox" value="Sinhala" class="filter-language rounded text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350 dark:border-slate-700 bg-transparent">
+                  Sinhala (සිංහල)
+                </label>
+                <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input type="checkbox" value="English" class="filter-language rounded text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350 dark:border-slate-700 bg-transparent">
+                  English
+                </label>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div>
+              <div class="flex justify-between items-center mb-2.5">
+                <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Max Price (LKR)</label>
+                <span id="price-slider-value" class="text-xs font-black text-brand-orange">Rs. 5,000</span>
+              </div>
+              <input type="range" id="filter-price-range" min="0" max="5000" step="50" value="5000" class="w-full accent-brand-orange bg-slate-100 dark:bg-slate-850 h-1.5 rounded-lg appearance-none cursor-pointer">
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-semibold">
+                <span>Rs. 0</span>
+                <span>Rs. 5,000</span>
+              </div>
+            </div>
+
+            <!-- Availability Toggle -->
+            <div>
+              <label class="flex items-center gap-2.5 text-xs font-bold text-slate-750 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="filter-instock" class="rounded text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350 dark:border-slate-700 bg-transparent">
+                Hide Out of Stock
+              </label>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- BOOKLISTING GRID PANEL (lg:col-span-9) -->
+        <section class="lg:col-span-9 flex flex-col gap-6">
+          
+          <!-- Result Stats bar -->
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl px-6 py-4 shadow-sm transition-colors">
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              Showing <span id="results-count" class="text-slate-850 dark:text-white font-black text-sm">0</span> books in catalog
+            </div>
+            
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Sort By</span>
+              <select id="sort-selector" class="px-3.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-250 font-bold">
+                <option value="popularity">Popularity (Rating)</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Grid Container -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="catalog-grid">
+            <!-- Rendered dynamically by javascript -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty-state" class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-3xl p-12 text-center shadow-sm flex flex-col items-center justify-center gap-4 hidden transition-colors">
+            <div class="h-16 w-16 bg-slate-100 dark:bg-slate-800 text-slate-450 dark:text-slate-400 rounded-full flex items-center justify-center text-2xl">
+              📚
+            </div>
+            <h3 class="text-lg font-black font-heading">No Books Found</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">No books in our store match your current filters. Try resetting your search query or adjusting your sliders.</p>
+            <button onclick="resetAllFilters()" class="px-6 py-2.5 bg-brand-orange hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition-colors shadow">Reset All Filters</button>
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- PREMIUM FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 transition-colors mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- About segment -->
+        <div class="flex flex-col gap-4">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain">
+            <span class="text-lg font-black font-heading text-white tracking-wider">LANKABOOKS.LK</span>
+          </a>
+          <p class="text-xs leading-relaxed">Sri Lanka's No. 1 Online Bookstore, offering an incredible catalog of novels, BL novels, child books, fantasy, educational guides, self help, and 18+ novels at unmatched prices.</p>
+          <div class="text-brand-orange font-bold text-xs">"Sri Lanka's No1 Online bookstore"</div>
+        </div>
+
+        <!-- Links segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Useful Links</h4>
+          <ul class="flex flex-col gap-2 text-xs">
+            <li><a href="index.html" class="hover:text-brand-orange transition-colors">Home Page</a></li>
+            <li><a href="shop.html" class="hover:text-brand-orange transition-colors">Browse Bookstore</a></li>
+            <li><a href="about.html" class="hover:text-brand-orange transition-colors">About Us</a></li>
+            <li><a href="about.html#faq-section" class="hover:text-brand-orange transition-colors">Frequently Asked Questions (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Categories</h4>
+          <ul class="grid grid-cols-2 gap-2 text-xs">
+            <li><a href="shop.html?category=Novels" class="hover:text-brand-orange transition-colors">Novels</a></li>
+            <li><a href="shop.html?category=BL%20Novels" class="hover:text-brand-orange transition-colors">BL Novels</a></li>
+            <li><a href="shop.html?category=Self%20help" class="hover:text-brand-orange transition-colors">Self Help</a></li>
+            <li><a href="shop.html?category=Fiction" class="hover:text-brand-orange transition-colors">Fiction</a></li>
+            <li><a href="shop.html?category=Wattpad" class="hover:text-brand-orange transition-colors">Wattpad</a></li>
+            <li><a href="shop.html?category=Fantasy" class="hover:text-brand-orange transition-colors">Fantasy</a></li>
+            <li><a href="shop.html?category=Study%20Materials" class="hover:text-brand-orange transition-colors">Study Guides</a></li>
+            <li><a href="shop.html?category=Child%20Books" class="hover:text-brand-orange transition-colors">Child Books</a></li>
+            <li><a href="shop.html?category=18%2B" class="hover:text-brand-orange transition-colors">18+ Books</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact segment -->
+        <div class="flex flex-col gap-3 text-xs">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Get in Touch</h4>
+          <p>📍 No. 245, Galle Road, Colombo 03, Sri Lanka.</p>
+          <p>📞 Phone: +94 11 234 5678</p>
+          <p>💬 WhatsApp: +94 77 123 4567</p>
+          <p>✉️ Email: support@lankabooks.lk</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom segment -->
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <p>&copy; 2026 Lankabooks.lk. All rights reserved.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+          <span>•</span>
+          <span class="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DATA & SCRIPTS -->
+  <script src="js/books-data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- CATALOG BUSINESS LOGIC -->
+  <script>
+    // 1. Setup list of categories inside HTML Sidebar Dynamically
+    const categoriesArray = [
+      "Novels",
+      "BL Novels",
+      "Self help",
+      "Fiction",
+      "Wattpad",
+      "Fantasy",
+      "Study Materials",
+      "Child Books",
+      "18+"
+    ];
+    
+    const catCheckboxesContainer = document.getElementById('filter-categories-checkboxes');
+    if (catCheckboxesContainer) {
+      catCheckboxesContainer.innerHTML = categoriesArray.map(cat => `
+        <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+          <input type="checkbox" value="${cat}" class="filter-category rounded text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350 dark:border-slate-700 bg-transparent">
+          ${cat}
+        </label>
+      `).join('');
+    }
+
+    // 2. Filter bindings
+    const filterSearch = document.getElementById('filter-search');
+    const filterPrice = document.getElementById('filter-price-range');
+    const priceDisplay = document.getElementById('price-slider-value');
+    const filterInStockOnly = document.getElementById('filter-instock');
+    const sortSelector = document.getElementById('sort-selector');
+    const catalogGrid = document.getElementById('catalog-grid');
+    const resultsCount = document.getElementById('results-count');
+    const emptyState = document.getElementById('catalog-empty-state');
+    const resetBtn = document.getElementById('reset-filters-btn');
+
+    // On Range slider movement
+    filterPrice.addEventListener('input', (e) => {
+      priceDisplay.textContent = `Rs. ${Number(e.target.value).toLocaleString()}`;
+      renderFilteredCatalog();
+    });
+
+    // Check query strings for pre-fill parameters
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const querySearch = urlParams.get('search');
+      const queryCategory = urlParams.get('category');
+
+      if (querySearch) {
+        filterSearch.value = querySearch;
+      }
+
+      if (queryCategory) {
+        const checkboxes = document.querySelectorAll('.filter-category');
+        checkboxes.forEach(cb => {
+          if (cb.value === queryCategory) {
+            cb.checked = true;
+          }
+        });
+      }
+
+      // Initial render call
+      renderFilteredCatalog();
+
+      // Bind real-time change triggers
+      filterSearch.addEventListener('input', renderFilteredCatalog);
+      filterInStockOnly.addEventListener('change', renderFilteredCatalog);
+      sortSelector.addEventListener('change', renderFilteredCatalog);
+      
+      // Category checkboxes trigger
+      document.querySelectorAll('.filter-category').forEach(cb => {
+        cb.addEventListener('change', renderFilteredCatalog);
+      });
+      
+      // Language checkboxes trigger
+      document.querySelectorAll('.filter-language').forEach(cb => {
+        cb.addEventListener('change', renderFilteredCatalog);
+      });
+
+      // Bind reset button
+      resetBtn.addEventListener('click', resetAllFilters);
+    });
+
+    // Core Filtering Engine
+    function renderFilteredCatalog() {
+      if (!window.books) return;
+
+      const searchQuery = filterSearch.value.toLowerCase().trim();
+      const maxPrice = Number(filterPrice.value);
+      const inStockOnly = filterInStockOnly.checked;
+      const sortBy = sortSelector.value;
+
+      // Extract checked categories
+      const checkedCategories = Array.from(document.querySelectorAll('.filter-category:checked')).map(cb => cb.value);
+      // Extract checked languages
+      const checkedLanguages = Array.from(document.querySelectorAll('.filter-language:checked')).map(cb => cb.value);
+
+      // Perform filters
+      let filtered = window.books.filter(book => {
+        // Keyword Search match
+        const matchesQuery = !searchQuery || 
+          book.title.toLowerCase().includes(searchQuery) ||
+          book.author.toLowerCase().includes(searchQuery) ||
+          book.category.toLowerCase().includes(searchQuery) ||
+          book.isbn.includes(searchQuery);
+
+        // Category match
+        const matchesCategory = checkedCategories.length === 0 || checkedCategories.includes(book.category);
+
+        // Language match
+        const matchesLanguage = checkedLanguages.length === 0 || checkedLanguages.includes(book.language);
+
+        // Price match
+        const matchesPrice = book.price <= maxPrice;
+
+        // In Stock match
+        const matchesStock = !inStockOnly || book.inStock;
+
+        return matchesQuery && matchesCategory && matchesLanguage && matchesPrice && matchesStock;
+      });
+
+      // Perform Sorting
+      if (sortBy === 'popularity') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === 'name-asc') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      }
+
+      // Update counters
+      resultsCount.textContent = filtered.length;
+
+      // Check empty state
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Populate Grid
+      catalogGrid.innerHTML = filtered.map(book => {
+        const offPercentage = Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100);
+        
+        return `
+          <div class="group relative bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between overflow-hidden">
+            <!-- Discount Badge -->
+            <span class="absolute top-4 left-4 bg-brand-red text-white text-[9px] font-black px-2 py-0.5 rounded shadow z-10">${offPercentage}% OFF</span>
+            
+            <!-- Out of Stock Badge -->
+            ${!book.inStock ? '<span class="absolute top-4 right-4 bg-slate-500 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow z-10 uppercase">Sold Out</span>' : ''}
+            
+            <!-- Book Visual Cover Frame -->
+            <div class="h-56 bg-slate-50 dark:bg-slate-950 rounded-xl relative flex items-center justify-center p-4 mb-4 select-none overflow-hidden book-container">
+              <a href="book-details.html?id=${book.id}" class="w-24 h-36 relative book-cover-3d bg-gradient-to-br ${book.coverColor} rounded shadow-lg text-white p-2.5 flex flex-col justify-between border border-white border-opacity-10">
+                <div class="book-spine-3d"></div>
+                <div class="border border-white border-opacity-15 rounded p-1 h-full flex flex-col justify-between text-center">
+                  <span class="text-[5px] text-slate-350 tracking-wider">LANKABOOKS</span>
+                  <span class="font-heading font-black text-[9px] uppercase leading-tight line-clamp-3">${book.coverText}</span>
+                  <span class="text-[5px] text-brand-yellow font-bold truncate">${book.author.split(' ')[0]}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Detail Info -->
+            <div class="flex-grow flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-650 dark:text-slate-300 px-2 py-0.5 rounded font-bold uppercase tracking-wider">${book.category}</span>
+                <a href="book-details.html?id=${book.id}" class="block mt-2 font-bold font-heading text-slate-850 dark:text-slate-100 hover:text-brand-orange transition-colors line-clamp-1">${book.title}</a>
+                <div class="text-xs text-slate-450 dark:text-slate-400 mt-0.5">By ${book.author}</div>
+                
+                <!-- Ratings -->
+                <div class="flex items-center gap-1 mt-2">
+                  <span class="text-brand-yellow text-xs">★</span>
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${book.rating}</span>
+                  <span class="text-[10px] text-slate-400">(${book.reviewsCount})</span>
+                </div>
+              </div>
+
+              <!-- Price & Buy Trigger -->
+              <div class="border-t border-slate-100 dark:border-slate-800 mt-4 pt-3 flex flex-col gap-2">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-sm font-extrabold text-brand-green">Rs. ${book.price.toLocaleString()}</span>
+                  <span class="text-[10px] text-slate-400 line-through">Rs. ${book.originalPrice.toLocaleString()}</span>
+                </div>
+                
+                ${book.inStock 
+                  ? `<button onclick="addToCart(${book.id})" class="w-full flex items-center justify-center gap-2 py-2 px-4 bg-brand-orange hover:bg-amber-600 rounded-xl text-white font-bold text-xs transition-colors active:scale-95 shadow-md">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                      </svg>
+                      <span>Add to Cart</span>
+                    </button>`
+                  : `<button class="w-full flex items-center justify-center gap-2 py-2 px-4 bg-slate-200 dark:bg-slate-800 text-slate-450 dark:text-slate-655 font-bold text-xs cursor-not-allowed rounded-xl" disabled>
+                      <span>Sold Out</span>
+                    </button>`
+                }
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Reset Engine
+    function resetAllFilters() {
+      filterSearch.value = '';
+      filterPrice.value = 5000;
+      priceDisplay.textContent = 'Rs. 5,000';
+      filterInStockOnly.checked = false;
+      sortSelector.value = 'popularity';
+      
+      document.querySelectorAll('.filter-category').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.filter-language').forEach(cb => cb.checked = false);
+      
+      renderFilteredCatalog();
+      showToast('🔄 Filters reset successfully!', 'info');
+    }
+  </script>
+</body>
+</html>

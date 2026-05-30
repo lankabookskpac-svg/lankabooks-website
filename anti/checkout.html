@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart & Checkout | Lankabooks.lk</title>
+  <meta name="description" content="Review your shopping cart, fill delivery details and place your order securely with Cash on Delivery at Lankabooks.lk.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#f47b20',
+              green: '#009e49',
+              red: '#e31b23',
+              yellow: '#fff200',
+              slate: '#0f172a',
+              charcoal: '#1e242b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- TOP MARQUEE TICKER BAR -->
+  <div class="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green text-slate-950 text-xs font-bold py-2 overflow-hidden shadow-sm relative z-50">
+    <div class="flex whitespace-nowrap animate-[marquee_25s_linear_infinite] gap-12 select-none">
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <!-- Tier 1: Logo & Actions -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-150 dark:border-slate-800 border-opacity-40">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-black font-heading tracking-wider bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent group-hover:from-brand-orange group-hover:to-brand-orange transition-all">LANKABOOKS.LK</span>
+            <span class="text-[8px] font-bold text-brand-orange dark:text-brand-yellow leading-none tracking-widest">SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-655 dark:text-slate-400 transition-colors" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 117.07 0 5 5 0 01-7.07 0z" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Shopping Cart Icon -->
+          <a href="checkout.html" class="p-2 rounded-full bg-brand-orange text-white transition-colors relative shadow" aria-label="Shopping Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-count" class="absolute top-0 right-0 bg-brand-orange text-white text-[9px] font-black h-4.5 w-4.5 flex items-center justify-center rounded-full shadow hidden">0</span>
+          </a>
+
+          <!-- Mobile Menu Drawer Toggle -->
+          <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-705 transition-colors" aria-label="Open Navigation Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 2: Unified Navigation row -->
+    <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-6 h-10 font-bold text-xs uppercase tracking-wider text-slate-650 dark:text-slate-400">
+        <a href="index.html" class="hover:text-brand-orange transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange transition-colors">Shop</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu (Slide-in) -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end translate-x-full transition-transform duration-300">
+    <div class="w-80 max-w-[85vw] bg-white dark:bg-slate-900 h-full p-6 shadow-2xl flex flex-col gap-6">
+      
+      <!-- Top header of drawer -->
+      <div class="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-4">
+        <span class="text-lg font-black font-heading text-slate-800 dark:text-slate-100">NAVIGATION</span>
+        <button id="close-mobile-menu" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex flex-col gap-4 font-bold text-lg">
+        <a href="index.html" class="hover:text-brand-orange pl-2 transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange pl-2 transition-colors">Shop Catalog</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange pl-2 transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange pl-2 transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange pl-2 transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange pl-2 transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange pl-2 transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange pl-2 transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange pl-2 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CHECKOUT SECTION -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col gap-6">
+    
+    <h1 class="text-3xl font-black font-heading tracking-tight border-b border-slate-200 dark:border-slate-800 pb-4">Checkout & Cart</h1>
+
+    <!-- EMPTY CART STATE SCREEN -->
+    <div id="cart-empty-view" class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-3xl p-16 text-center shadow-sm flex flex-col items-center justify-center gap-4 transition-colors max-w-lg mx-auto my-12 hidden">
+      <div class="h-16 w-16 bg-slate-100 dark:bg-slate-800 text-slate-450 rounded-full flex items-center justify-center text-3xl">
+        🛒
+      </div>
+      <h2 class="text-2xl font-black font-heading">Your Cart is Empty</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">You haven't added any books to your cart yet. Browse our rich catalog and pick your next read.</p>
+      <a href="shop.html" class="px-6 py-3 bg-brand-orange hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition-colors shadow-lg">Browse Bookstore</a>
+    </div>
+
+    <!-- DOUBLE COLUMN CONTENT WRAPPER -->
+    <div id="cart-active-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- LEFT COLUMN: Cart Review & Delivery Forms (lg:col-span-8) -->
+      <div class="lg:col-span-8 flex flex-col gap-8">
+        
+        <!-- STEP 1: Shopping Cart Review Panel -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-150 dark:border-slate-800 shadow-sm transition-colors">
+          <h2 class="text-lg font-black font-heading mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <span class="h-6 w-6 flex items-center justify-center rounded-full bg-brand-orange text-white text-xs font-bold">1</span>
+            Review Shopping Cart
+          </h2>
+          
+          <div class="flex flex-col gap-4 divide-y divide-slate-100 dark:divide-slate-800" id="cart-items-list">
+            <!-- Populated dynamically by javascript -->
+          </div>
+        </section>
+
+        <!-- STEP 2: Shipping & Delivery details -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-150 dark:border-slate-800 shadow-sm transition-colors">
+          <h2 class="text-lg font-black font-heading mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <span class="h-6 w-6 flex items-center justify-center rounded-full bg-brand-orange text-white text-xs font-bold">2</span>
+            Delivery Specifications
+          </h2>
+
+          <form id="checkout-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Recipient's Full Name</label>
+              <input type="text" required id="ship-name" placeholder="E.g., Amal Rathnayake" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-800 dark:text-white">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Mobile Phone Number</label>
+              <input type="tel" required id="ship-phone" placeholder="E.g., 0771234567" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-800 dark:text-white">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email Address (Optional)</label>
+              <input type="email" id="ship-email" placeholder="E.g., amal@example.com" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-800 dark:text-white">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">District Selection</label>
+              <select id="ship-district" required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-bold text-slate-800 dark:text-white">
+                <option value="" disabled selected>Select your district</option>
+                <option value="Colombo">Colombo (Western Province)</option>
+                <option value="Gampaha">Gampaha (Western Province)</option>
+                <option value="Kalutara">Kalutara (Western Province)</option>
+                <option value="Kandy">Kandy</option>
+                <option value="Galle">Galle</option>
+                <option value="Matara">Matara</option>
+                <option value="Jaffna">Jaffna</option>
+                <option value="Kurunegala">Kurunegala</option>
+                <option value="Anuradhapura">Anuradhapura</option>
+                <option value="Badulla">Badulla</option>
+                <option value="Ratnapura">Ratnapura</option>
+                <option value="Kegalle">Kegalle</option>
+                <option value="Hambantota">Hambantota</option>
+                <option value="Matale">Matale</option>
+                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                <option value="Trincomalee">Trincomalee</option>
+                <option value="Batticaloa">Batticaloa</option>
+                <option value="Ampara">Ampara</option>
+                <option value="Puttalam">Puttalam</option>
+                <option value="Polonnaruwa">Polonnaruwa</option>
+                <option value="Moneragala">Moneragala</option>
+                <option value="Vavuniya">Vavuniya</option>
+                <option value="Mannar">Mannar</option>
+                <option value="Mullaitivu">Mullaitivu</option>
+                <option value="Kilinochchi">Kilinochchi</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Physical Shipping Address</label>
+              <textarea required id="ship-address" rows="3" placeholder="E.g., No. 245, Galle Road, Colombo 03" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-800 dark:text-white"></textarea>
+            </div>
+          </form>
+        </section>
+
+        <!-- STEP 3: Payment Gateway Simulation -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-150 dark:border-slate-800 shadow-sm transition-colors">
+          <h2 class="text-lg font-black font-heading mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <span class="h-6 w-6 flex items-center justify-center rounded-full bg-brand-orange text-white text-xs font-bold">3</span>
+            Select Payment Method
+          </h2>
+
+          <div class="flex flex-col gap-5">
+            <!-- Payment Choices Radios -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex flex-col items-center gap-2.5 p-4 border-2 border-brand-orange bg-brand-orange bg-opacity-5 rounded-2xl cursor-pointer text-center select-none hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors" id="pay-label-cod">
+                <input type="radio" name="payment-option" value="cod" checked class="text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350">
+                <span class="font-black text-xs uppercase tracking-wider">Cash on Delivery</span>
+                <span class="text-[10px] text-slate-450">Pay LKR at doorstep</span>
+              </label>
+
+              <label class="flex flex-col items-center gap-2.5 p-4 border border-slate-200 dark:border-slate-800 rounded-2xl cursor-pointer text-center select-none hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors" id="pay-label-card">
+                <input type="radio" name="payment-option" value="card" class="text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350">
+                <span class="font-black text-xs uppercase tracking-wider">Card Payment</span>
+                <span class="text-[10px] text-slate-450">Simulated secure checkout</span>
+              </label>
+
+              <label class="flex flex-col items-center gap-2.5 p-4 border border-slate-200 dark:border-slate-800 rounded-2xl cursor-pointer text-center select-none hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors" id="pay-label-bank">
+                <input type="radio" name="payment-option" value="bank" class="text-brand-orange focus:ring-brand-orange h-4 w-4 border-slate-350">
+                <span class="font-black text-xs uppercase tracking-wider">Bank Transfer</span>
+                <span class="text-[10px] text-slate-450">Direct transfer coordinates</span>
+              </label>
+            </div>
+
+            <!-- Card simulation fields container (hidden by default) -->
+            <div id="card-inputs-container" class="hidden bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-100 dark:border-slate-850 transition-colors flex flex-col gap-4">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Simulated Credit Card Details</div>
+              
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase">Card Number</label>
+                <input type="text" id="card-num" placeholder="4111 2222 3333 4444" class="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase">Expiration Date</label>
+                  <input type="text" id="card-exp" placeholder="MM/YY" class="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase">CVV Code</label>
+                  <input type="password" id="card-cvv" placeholder="***" class="w-full px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank coordinates details (hidden by default) -->
+            <div id="bank-details-container" class="hidden bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-150 dark:border-slate-800 text-xs flex flex-col gap-3 font-semibold text-slate-650 dark:text-slate-350">
+              <div class="text-xs font-bold text-brand-orange uppercase tracking-wider">Lankabooks Bank Transfer Credentials</div>
+              <div>🏦 Bank Name: <span class="text-slate-850 dark:text-white font-black">Commercial Bank of Ceylon</span></div>
+              <div>📍 Branch Name: <span class="text-slate-850 dark:text-white font-black">Colombo Fort Branch</span></div>
+              <div>🔢 Account Number: <span class="text-slate-850 dark:text-white font-black">8012498715</span></div>
+              <div>👤 Account Holder Name: <span class="text-slate-850 dark:text-white font-black">Lankabooks.lk (Pvt) Ltd.</span></div>
+              <p class="text-[10px] text-slate-400 italic font-medium mt-1">IMPORTANT: Please transfer the order total and send us a screenshot of your payment receipt on WhatsApp (+94 77 123 4567) to confirm your order.</p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Order Summary Pane (lg:col-span-4) -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-150 dark:border-slate-800 shadow-sm sticky top-24 transition-colors">
+        <h2 class="text-lg font-black font-heading mb-4 pb-2 border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-sm">Order Summary</h2>
+
+        <div class="flex flex-col gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
+          
+          <div class="flex justify-between items-center">
+            <span>Books Subtotal</span>
+            <span class="text-slate-850 dark:text-white font-black text-sm" id="summary-subtotal">Rs. 0</span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span>Estimated Delivery Fee</span>
+            <span class="text-slate-850 dark:text-white font-black text-sm" id="summary-delivery">Rs. 350</span>
+          </div>
+
+          <!-- Free delivery promo info -->
+          <div class="bg-gradient-to-r from-brand-orange/10 to-transparent p-3 rounded-xl border border-brand-orange/10 text-[10px] text-slate-700 dark:text-slate-350 leading-relaxed font-medium" id="free-delivery-promo-message">
+            Add LKR <span class="text-brand-orange font-bold" id="free-delivery-threshold">0</span> more to unlock <span class="text-brand-green font-bold">FREE delivery</span>!
+          </div>
+
+          <div class="flex justify-between items-center border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
+            <span class="text-slate-800 dark:text-white font-black text-sm">Total LKR Payable</span>
+            <span class="text-brand-green font-black text-xl" id="summary-total">Rs. 0</span>
+          </div>
+
+          <!-- Checkout submission triggers -->
+          <button type="button" id="place-order-btn" class="w-full mt-4 bg-gradient-to-r from-brand-orange to-amber-600 hover:from-amber-600 hover:to-brand-orange text-white font-bold p-4 rounded-xl text-center text-sm shadow-lg shadow-brand-orange/10 transition-all active:scale-95">
+            Place Order
+          </button>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- CONFETTI / SUCCESS FULL SCREEN SCREEN -->
+  <div id="order-success-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[99999] flex items-center justify-center hidden p-4">
+    <!-- CONFETTI CANVAS CONTAINER -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" id="confetti-holder"></div>
+    
+    <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl relative z-10 flex flex-col items-center gap-5 transition-colors">
+      <div class="h-16 w-16 bg-brand-green bg-opacity-20 text-brand-green rounded-full flex items-center justify-center text-3xl font-heading animate-bounce">
+        ✓
+      </div>
+      
+      <h2 class="text-2xl font-black font-heading text-slate-850 dark:text-white">Order Placed Successfully!</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-450">Thank you for ordering from Lankabooks.lk! Your order has been registered in our database.</p>
+      
+      <!-- Order ID summary card -->
+      <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl w-full border border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-650 dark:text-slate-350">
+        <div>🧾 Simulated Order ID: <span class="text-brand-orange font-black" id="success-order-id">#LB-2026-98124</span></div>
+        <div class="mt-1">🇱🇰 Recipient: <span class="text-slate-850 dark:text-white font-bold" id="success-order-recipient">Amal R.</span></div>
+        <div class="mt-1 flex items-center justify-center gap-1">💰 Total Payable: <span class="text-brand-green font-extrabold" id="success-order-total">Rs. 0</span> <span class="text-[10px] bg-slate-100 dark:bg-slate-850 px-2 py-0.5 rounded uppercase text-slate-400 font-bold" id="success-order-payment">COD</span></div>
+      </div>
+
+      <p class="text-[10px] text-slate-400 leading-relaxed font-medium">To speed up processing, you can directly share your order details invoice card with our support staff over WhatsApp!</p>
+
+      <!-- WhatsApp invoice hooks -->
+      <button id="whatsapp-receipt-btn" class="w-full flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-3.5 rounded-xl transition-colors shadow shadow-emerald-500/20 active:scale-95 text-xs">
+        <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.579 1.966 14.12 .94 11.516.94c-5.44 0-9.866 4.372-9.87 9.802 0 1.63.463 3.224 1.34 4.625l-.997 3.637 3.754-.972zm12.115-6.522c-.29-.146-1.728-.844-1.995-.941-.266-.097-.46-.146-.654.146-.193.291-.748.941-.918 1.135-.17.194-.339.218-.63.073-.29-.147-1.222-.445-2.327-1.417-.86-.757-1.44-1.692-1.609-1.983-.17-.29-.018-.448.127-.592.13-.13.29-.34.436-.509.145-.17.193-.291.29-.485.097-.194.048-.364-.025-.509-.072-.146-.654-1.552-.895-2.133-.235-.568-.475-.491-.654-.5-.169-.009-.363-.01-.557-.01-.194 0-.509.072-.775.364-.266.291-1.018.994-1.018 2.423 0 1.43 1.042 2.812 1.187 3.006.145.194 2.052 3.12 4.97 4.368.694.298 1.236.475 1.658.608.698.22 1.334.19 1.838.115.56-.084 1.728-.696 1.97-.1.368.243.606 2.378.436.267-.17.193-.34.29-.485z"/>
+        </svg>
+        Send Order Receipt to WhatsApp
+      </button>
+
+      <button id="success-close-btn" class="w-full text-xs font-bold text-slate-400 hover:text-slate-650 transition-colors uppercase pt-2">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- PROCESS LOADER MODAL (hidden by default) -->
+  <div id="process-loader-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[99998] flex items-center justify-center hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center gap-4 text-center max-w-xs shadow-2xl">
+      <div class="h-12 w-12 border-4 border-brand-orange border-t-transparent rounded-full animate-spin"></div>
+      <h3 class="font-black text-sm text-slate-850 dark:text-white uppercase tracking-wider">Verifying Order Details</h3>
+      <p class="text-[10px] text-slate-450">Connecting to secure gateway. Please do not close or reload this window...</p>
+    </div>
+  </div>
+
+  <!-- PREMIUM FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 transition-colors mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- About segment -->
+        <div class="flex flex-col gap-4">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain">
+            <span class="text-lg font-black font-heading text-white tracking-wider">LANKABOOKS.LK</span>
+          </a>
+          <p class="text-xs leading-relaxed">Sri Lanka's No. 1 Online Bookstore, offering an incredible catalog of novels, BL novels, child books, fantasy, educational guides, self help, and 18+ novels at unmatched prices.</p>
+          <div class="text-brand-orange font-bold text-xs">"Sri Lanka's No1 Online bookstore"</div>
+        </div>
+
+        <!-- Links segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Useful Links</h4>
+          <ul class="flex flex-col gap-2 text-xs">
+            <li><a href="index.html" class="hover:text-brand-orange transition-colors">Home Page</a></li>
+            <li><a href="shop.html" class="hover:text-brand-orange transition-colors">Browse Bookstore</a></li>
+            <li><a href="about.html" class="hover:text-brand-orange transition-colors">About Us</a></li>
+            <li><a href="about.html#faq-section" class="hover:text-brand-orange transition-colors">Frequently Asked Questions (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Categories</h4>
+          <ul class="grid grid-cols-2 gap-2 text-xs">
+            <li><a href="shop.html?category=Novels" class="hover:text-brand-orange transition-colors">Novels</a></li>
+            <li><a href="shop.html?category=BL%20Novels" class="hover:text-brand-orange transition-colors">BL Novels</a></li>
+            <li><a href="shop.html?category=Self%20help" class="hover:text-brand-orange transition-colors">Self Help</a></li>
+            <li><a href="shop.html?category=Fiction" class="hover:text-brand-orange transition-colors">Fiction</a></li>
+            <li><a href="shop.html?category=Wattpad" class="hover:text-brand-orange transition-colors">Wattpad</a></li>
+            <li><a href="shop.html?category=Fantasy" class="hover:text-brand-orange transition-colors">Fantasy</a></li>
+            <li><a href="shop.html?category=Study%20Materials" class="hover:text-brand-orange transition-colors">Study Guides</a></li>
+            <li><a href="shop.html?category=Child%2520Books" class="hover:text-brand-orange transition-colors">Child Books</a></li>
+            <li><a href="shop.html?category=18%2B" class="hover:text-brand-orange transition-colors">18+ Books</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact segment -->
+        <div class="flex flex-col gap-3 text-xs">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Get in Touch</h4>
+          <p>📍 No. 245, Galle Road, Colombo 03, Sri Lanka.</p>
+          <p>📞 Phone: +94 11 234 5678</p>
+          <p>💬 WhatsApp: +94 77 123 4567</p>
+          <p>✉️ Email: support@lankabooks.lk</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom segment -->
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <p>&copy; 2026 Lankabooks.lk. All rights reserved.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+          <span>•</span>
+          <span class="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DATA & SCRIPTS -->
+  <script src="js/books-data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- CHECKOUT CONTROLLER SCRIPTS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutView();
+      setupPaymentBindings();
+      
+      // Bind district change to trigger recalculated shipping
+      const shipDistrict = document.getElementById('ship-district');
+      shipDistrict.addEventListener('change', () => {
+        recalculateOrderTotal();
+      });
+
+      // Bind place order click
+      document.getElementById('place-order-btn').addEventListener('click', handleOrderSubmission);
+
+      // Listen to dynamic cart update triggers
+      window.addEventListener('cartUpdated', renderCheckoutView);
+    });
+
+    // Renders active or empty view matching shopping cart items
+    function renderCheckoutView() {
+      const cart = getCart();
+      const emptyView = document.getElementById('cart-empty-view');
+      const activeView = document.getElementById('cart-active-view');
+      
+      if (cart.length === 0) {
+        activeView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        return;
+      }
+
+      emptyView.classList.add('hidden');
+      activeView.classList.remove('hidden');
+
+      const itemsList = document.getElementById('cart-items-list');
+      itemsList.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
+          <!-- Mini Cover -->
+          <div class="h-16 w-12 bg-slate-50 dark:bg-slate-950 rounded flex-shrink-0 flex items-center justify-center p-1 border border-slate-100 dark:border-slate-800 book-container relative select-none">
+            <div class="h-14 w-10 relative book-cover-3d bg-gradient-to-br ${item.coverColor} rounded shadow text-white flex items-center justify-center text-[5px] text-center font-bold font-heading p-0.5 leading-none">
+              <div class="book-spine-3d"></div>
+              ${item.coverText}
+            </div>
+          </div>
+
+          <!-- Metadata info -->
+          <div class="flex-grow min-w-0">
+            <h3 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${item.title}</h3>
+            <div class="text-[10px] text-slate-450 dark:text-slate-500 mt-0.5">Price: <span class="text-brand-green font-bold">Rs. ${item.price.toLocaleString()}</span></div>
+          </div>
+
+          <!-- Qty inline control -->
+          <div class="flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 p-0.5">
+            <button onclick="decrementQty(${item.id})" class="h-8 w-8 flex items-center justify-center hover:bg-slate-150 rounded-lg text-slate-500 font-bold">-</button>
+            <span class="w-8 text-center text-xs font-black text-slate-800 dark:text-white">${item.quantity}</span>
+            <button onclick="incrementQty(${item.id})" class="h-8 w-8 flex items-center justify-center hover:bg-slate-150 rounded-lg text-slate-500 font-bold">+</button>
+          </div>
+
+          <!-- Sum and Trash -->
+          <div class="flex flex-col items-end gap-1.5 min-w-[70px]">
+            <span class="text-xs sm:text-sm font-black text-slate-850 dark:text-white">Rs. ${(item.price * item.quantity).toLocaleString()}</span>
+            <button onclick="removeFromCart(${item.id})" class="text-[10px] font-bold text-brand-red hover:underline flex items-center gap-1 select-none">
+              🗑 Remove
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      recalculateOrderTotal();
+    }
+
+    // Dynamic calculations
+    function recalculateOrderTotal() {
+      const subtotal = getCartTotal();
+      document.getElementById('summary-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+
+      const shipDistrict = document.getElementById('ship-district').value;
+      let deliveryCost = 0;
+
+      if (shipDistrict) {
+        if (subtotal >= 5000) {
+          deliveryCost = 0; // FREE SHIPPING ABOVE RS. 5000
+          document.getElementById('free-delivery-promo-message').innerHTML = `
+            <span class="text-brand-green font-bold">🎉 FREE Delivery unlocked!</span> You saved on shipping.
+          `;
+        } else {
+          // Western Province districts have LKR 350
+          if (["Colombo", "Gampaha", "Kalutara"].includes(shipDistrict)) {
+            deliveryCost = 350;
+          } else {
+            deliveryCost = 480; // Outer districts have LKR 480
+          }
+
+          const gap = 5000 - subtotal;
+          document.getElementById('free-delivery-threshold').textContent = gap.toLocaleString();
+          document.getElementById('free-delivery-promo-message').innerHTML = `
+            Add LKR <span class="text-brand-orange font-bold">Rs. ${gap.toLocaleString()}</span> more to unlock <span class="text-brand-green font-bold">FREE delivery</span>!
+          `;
+        }
+        document.getElementById('summary-delivery').textContent = `Rs. ${deliveryCost.toLocaleString()}`;
+      } else {
+        document.getElementById('summary-delivery').textContent = 'Select District';
+        const gap = 5000 - subtotal;
+        document.getElementById('free-delivery-threshold').textContent = gap.toLocaleString();
+      }
+
+      const grandTotal = subtotal + deliveryCost;
+      document.getElementById('summary-total').textContent = `Rs. ${grandTotal.toLocaleString()}`;
+    }
+
+    // Cart modification handlers
+    function incrementQty(bookId) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === bookId);
+      if (item && item.quantity < 10) {
+        item.quantity++;
+        saveCart(cart);
+        renderCheckoutView();
+      }
+    }
+
+    function decrementQty(bookId) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === bookId);
+      if (item && item.quantity > 1) {
+        item.quantity--;
+        saveCart(cart);
+        renderCheckoutView();
+      }
+    }
+
+    // Payment bindings toggle
+    function setupPaymentBindings() {
+      const payOptionRadios = document.querySelectorAll('input[name="payment-option"]');
+      const cardContainer = document.getElementById('card-inputs-container');
+      const bankContainer = document.getElementById('bank-details-container');
+
+      payOptionRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          // Reset border styles first
+          const labels = ["cod", "card", "bank"];
+          labels.forEach(l => {
+            const lbl = document.getElementById(`pay-label-${l}`);
+            lbl.className = "flex flex-col items-center gap-2.5 p-4 border border-slate-200 dark:border-slate-800 rounded-2xl cursor-pointer text-center select-none hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors";
+          });
+
+          // Highlight checked radio
+          const currentLabel = document.getElementById(`pay-label-${e.target.value}`);
+          currentLabel.className = "flex flex-col items-center gap-2.5 p-4 border-2 border-brand-orange bg-brand-orange bg-opacity-5 rounded-2xl cursor-pointer text-center select-none hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors";
+
+          // Toggle forms
+          if (e.target.value === 'card') {
+            cardContainer.classList.remove('hidden');
+            bankContainer.classList.add('hidden');
+          } else if (e.target.value === 'bank') {
+            bankContainer.classList.remove('hidden');
+            cardContainer.classList.add('hidden');
+          } else {
+            cardContainer.classList.add('hidden');
+            bankContainer.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Form validator and Simulated checkout pipeline
+    function handleOrderSubmission() {
+      const cart = getCart();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('ship-name').value.trim();
+      const phone = document.getElementById('ship-phone').value.trim();
+      const address = document.getElementById('ship-address').value.trim();
+      const district = document.getElementById('ship-district').value;
+      const paymentOpt = document.querySelector('input[name="payment-option"]:checked').value;
+
+      // Validate core fields
+      if (!name || !phone || !address || !district) {
+        showToast('⚠️ Please complete all required delivery specifications.', 'warning');
+        
+        // Highlight empty elements
+        if(!name) document.getElementById('ship-name').focus();
+        else if(!phone) document.getElementById('ship-phone').focus();
+        else if(!district) document.getElementById('ship-district').focus();
+        else if(!address) document.getElementById('ship-address').focus();
+        return;
+      }
+
+      // Validate Card details if card selected
+      if (paymentOpt === 'card') {
+        const cNum = document.getElementById('card-num').value.trim();
+        const cExp = document.getElementById('card-exp').value.trim();
+        const cCvv = document.getElementById('card-cvv').value.trim();
+        if(!cNum || !cExp || !cCvv) {
+          showToast('⚠️ Please enter simulated card payment details.', 'warning');
+          return;
+        }
+      }
+
+      // Trigger verification pipeline modal
+      const loaderModal = document.getElementById('process-loader-modal');
+      loaderModal.classList.remove('hidden');
+
+      setTimeout(() => {
+        // Complete checkout, hide loader, launch success popups
+        loaderModal.classList.add('hidden');
+        
+        const successModal = document.getElementById('order-success-modal');
+        const randId = `LB-${Math.floor(100000 + Math.random() * 900000)}`;
+        
+        const subtotal = getCartTotal();
+        let deliveryCost = 0;
+        if (subtotal < 5000) {
+          deliveryCost = ["Colombo", "Gampaha", "Kalutara"].includes(district) ? 350 : 480;
+        }
+        const grandTotal = subtotal + deliveryCost;
+
+        // Set success parameters
+        document.getElementById('success-order-id').textContent = randId;
+        document.getElementById('success-order-recipient').textContent = name;
+        document.getElementById('success-order-total').textContent = `Rs. ${grandTotal.toLocaleString()}`;
+        document.getElementById('success-order-payment').textContent = paymentOpt.toUpperCase();
+
+        // confetti simulation particles trigger
+        launchConfettiSimulation();
+
+        // WhatsApp redirect bind
+        const whatsappBtn = document.getElementById('whatsapp-receipt-btn');
+        whatsappBtn.onclick = () => {
+          const messageText = `🇱🇰 *Lankabooks.lk Order Confirmed!* \n\n🧾 *Order ID:* ${randId}\n👤 *Customer:* ${name}\n📞 *Phone:* ${phone}\n📍 *District:* ${district}\n🏠 *Address:* ${address}\n💰 *Total Payable:* Rs. ${grandTotal.toLocaleString()}\n💳 *Method:* ${paymentOpt.toUpperCase()}\n\n📚 *Books Ordered:*\n${cart.map(i => `• ${i.title} (x${i.quantity})`).join('\n')}\n\nThank you for choosing Sri Lanka's No. 1 Online Bookstore! 🌸`;
+          const whatsappUrl = `https://wa.me/94771234567?text=${encodeURIComponent(messageText)}`;
+          window.open(whatsappUrl, '_blank');
+        };
+
+        // Close bindings
+        const successClose = document.getElementById('success-close-btn');
+        const successCloseModal = () => {
+          successModal.classList.add('hidden');
+          clearCart(); // Wipe cart on successful transaction completion
+          window.location.href = 'shop.html';
+        };
+
+        successClose.onclick = successCloseModal;
+
+        successModal.classList.remove('hidden');
+      }, 2000); // 2 seconds artificial network delay for authenticity
+    }
+
+    // CONFETTI CREATOR ENGINE
+    function launchConfettiSimulation() {
+      const holder = document.getElementById('confetti-holder');
+      holder.innerHTML = '';
+      
+      const colors = ['#f97316', '#10b981', '#ef4444', '#facc15', '#a855f7', '#0ea5e9'];
+      
+      for(let i=0; i<80; i++) {
+        const particle = document.createElement('div');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = Math.random() * 100;
+        const size = Math.random() * 8 + 5;
+        const duration = Math.random() * 3 + 2;
+        const delay = Math.random() * 1.5;
+
+        particle.className = `absolute rounded-full opacity-70`;
+        particle.style.cssText = `
+          background-color: ${color};
+          left: ${left}%;
+          width: ${size}px;
+          height: ${size}px;
+          top: -20px;
+          animation: fallParticle ${duration}s ${delay}s linear infinite;
+        `;
+        holder.appendChild(particle);
+      }
+    }
+  </style>
+
+  <style>
+    @keyframes fallParticle {
+      0% {
+        transform: translateY(0px) rotate(0deg) translateX(0px);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(40vh) rotate(180deg) translateX(15px);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(-15px);
+        opacity: 0;
+      }
+    }
+  </style>
+</body>
+</html>

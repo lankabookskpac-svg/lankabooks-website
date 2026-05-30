@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lankabooks.lk | Sri Lanka's No1 Online Bookstore</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Lankabooks.lk is Sri Lanka's number one online bookstore. Order novels, BL novels, self help books, child books, fantasy, study materials, and more. Fast island-wide delivery with Cash on Delivery.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#f47b20',
+              green: '#009e49',
+              red: '#e31b23',
+              yellow: '#fff200',
+              slate: '#0f172a',
+              charcoal: '#1e242b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- 1. TOP MARQUEE TICKER BAR -->
+  <div class="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green text-slate-950 text-xs font-bold py-2 overflow-hidden shadow-sm relative z-50">
+    <div class="flex whitespace-nowrap animate-[marquee_25s_linear_infinite] gap-12 select-none">
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+      <!-- Repeated for smooth loop -->
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+
+  <!-- 2. STICKY GLASS NAVBAR (TWO-TIER FOR LUXURY NAVIGATION) -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <!-- Tier 1: Logo & Actions -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-150 dark:border-slate-800 border-opacity-40">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-black font-heading tracking-wider bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent group-hover:from-brand-orange group-hover:to-brand-orange transition-all">LANKABOOKS.LK</span>
+            <span class="text-[8px] font-bold text-brand-orange dark:text-brand-yellow leading-none tracking-widest">SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Live Search Bar (Desktop) -->
+          <div class="hidden md:block w-64 relative">
+            <input type="text" placeholder="Search books, authors..." class="global-search-input w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-100 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 absolute left-3.5 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400 transition-colors" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 117.07 0 5 5 0 01-7.07 0z" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Shopping Cart Icon -->
+          <a href="checkout.html" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-655 dark:text-slate-350 transition-colors relative" aria-label="Shopping Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-count" class="absolute top-0 right-0 bg-brand-orange text-white text-[9px] font-black h-4.5 w-4.5 flex items-center justify-center rounded-full shadow hidden">0</span>
+          </a>
+
+          <!-- Mobile Menu Drawer Toggle -->
+          <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-705 transition-colors" aria-label="Open Navigation Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 2: Unified Navigation row -->
+    <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-6 h-10 font-bold text-xs uppercase tracking-wider text-slate-650 dark:text-slate-400">
+        <a href="index.html" class="text-brand-orange font-black transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange transition-colors">Shop</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu (Slide-in) -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end translate-x-full transition-transform duration-300">
+    <div class="w-80 max-w-[85vw] bg-white dark:bg-slate-900 h-full p-6 shadow-2xl flex flex-col gap-6">
+      
+      <!-- Top header of drawer -->
+      <div class="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-4">
+        <span class="text-lg font-black font-heading text-slate-850 dark:text-white uppercase">Menu</span>
+        <button id="close-mobile-menu" class="p-2 hover:bg-slate-150 dark:hover:bg-slate-800 rounded-full text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex flex-col gap-4 font-bold text-base">
+        <a href="index.html" class="text-brand-orange border-l-4 border-brand-orange pl-2 transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange pl-2 transition-colors">Shop Catalog</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange pl-2 transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange pl-2 transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange pl-2 transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange pl-2 transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange pl-2 transition-colors">Publish Your Book</a>
+        <a href="about.html" class="hover:text-brand-orange pl-2 transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange pl-2 transition-colors">Contact</a>
+      </nav>
+
+      <div class="mt-auto border-t border-slate-150 dark:border-slate-800 pt-6 flex flex-col gap-4">
+        <!-- WhatsApp Help Shortcut -->
+        <a href="https://wa.me/94771234567" target="_blank" class="flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-3.5 rounded-xl justify-center transition-colors">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.579 1.966 14.12 .94 11.516.94c-5.44 0-9.866 4.372-9.87 9.802 0 1.63.463 3.224 1.34 4.625l-.997 3.637 3.754-.972zm12.115-6.522c-.29-.146-1.728-.844-1.995-.941-.266-.097-.46-.146-.654.146-.193.291-.748.941-.918 1.135-.17.194-.339.218-.63.073-.29-.147-1.222-.445-2.327-1.417-.86-.757-1.44-1.692-1.609-1.983-.17-.29-.018-.448.127-.592.13-.13.29-.34.436-.509.145-.17.193-.291.29-.485.097-.194.048-.364-.025-.509-.072-.146-.654-1.552-.895-2.133-.235-.568-.475-.491-.654-.5-.169-.009-.363-.01-.557-.01-.194 0-.509.072-.775.364-.266.291-1.018.994-1.018 2.423 0 1.43 1.042 2.812 1.187 3.006.145.194 2.052 3.12 4.97 4.368.694.298 1.236.475 1.658.608.698.22 1.334.19 1.838.115.56-.084 1.728-.696 1.97-.1.368.243.606 2.378.436.267-.17.193-.34.29-.485z"/>
+          </svg>
+          WhatsApp Support
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. HERO GRID COMPONENT -->
+  <main class="flex-grow">
+    
+    <section class="relative bg-slate-900 text-white overflow-hidden py-24 sm:py-32">
+      <!-- Background Abstract Glow Gradients -->
+      <div class="absolute top-0 right-0 -mt-24 -mr-24 w-96 h-96 rounded-full bg-brand-orange opacity-20 blur-[100px] animate-pulse-slow"></div>
+      <div class="absolute bottom-0 left-0 -mb-24 -ml-24 w-96 h-96 rounded-full bg-brand-green opacity-20 blur-[100px] animate-pulse-slow"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 flex flex-col gap-6 text-center lg:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-orange bg-opacity-20 text-brand-orange border border-brand-orange border-opacity-30 self-center lg:self-start">
+              🇱🇰 Sri Lanka's Premium Bookstore
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-heading leading-tight">
+              Discover Your Next <span class="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green bg-clip-text text-transparent">Favorite Book</span> Here
+            </h1>
+            <p id="hero-subtitle" class="text-slate-350 text-lg leading-relaxed min-h-[3.5rem] md:min-h-0 font-medium">
+              <span class="typing-cursor border-brand-orange">Find </span>
+            </p>
+            
+            <!-- Hero Search Input -->
+            <div class="relative max-w-xl w-full mx-auto lg:mx-0 mt-4">
+              <div class="flex items-center bg-white dark:bg-slate-950 p-2 rounded-2xl shadow-2xl border border-slate-700">
+                <div class="flex-grow relative">
+                  <input type="text" placeholder="Search by title, author, or ISBN..." class="global-search-input w-full pl-10 pr-4 py-3 bg-transparent text-slate-800 dark:text-slate-100 border-0 focus:outline-none font-medium">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-3 top-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <button onclick="const input = this.previousElementSibling.querySelector('input'); if(input.value) window.location.href='shop.html?search='+encodeURIComponent(input.value.trim());" class="bg-gradient-to-r from-brand-orange to-amber-600 hover:from-amber-600 hover:to-brand-orange text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-2">
+                  <span>Search</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Art (Glass Card Stack) -->
+          <div class="lg:col-span-5 flex justify-center relative">
+            <div class="w-80 h-96 bg-white bg-opacity-5 dark:bg-white dark:bg-opacity-5 rounded-3xl p-6 border border-white border-opacity-10 shadow-2xl backdrop-blur-md relative flex flex-col justify-between overflow-hidden animate-float">
+              <!-- Radial lit bg -->
+              <div class="absolute inset-0 bg-gradient-to-br from-brand-orange/20 to-transparent pointer-events-none"></div>
+              
+              <div class="flex justify-between items-center relative z-10 border-b border-white border-opacity-10 pb-4">
+                <span class="text-xs font-bold text-slate-400">WEEKLY FEATURE</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-orange text-white">16% OFF</span>
+              </div>
+              
+              <!-- 3D Book Cover in Hero -->
+              <div class="book-container flex justify-center py-6 relative z-10">
+                <a href="book-details.html?id=1" class="relative block w-32 h-44 book-cover-3d bg-gradient-to-br from-amber-700 to-amber-950 rounded p-3 text-white flex flex-col justify-between">
+                  <div class="book-spine-3d"></div>
+                  <div class="border border-white border-opacity-20 rounded p-1.5 h-full flex flex-col justify-between text-center">
+                    <span class="text-[7px] tracking-widest text-slate-350">LANKABOOKS CLASSIQUE</span>
+                    <span class="font-heading font-black text-sm uppercase leading-tight leading-none">ගම්පෙරළිය</span>
+                    <span class="text-[7px] text-amber-300">Martin Wickramasinghe</span>
+                  </div>
+                </a>
+              </div>
+              
+              <div class="flex items-center justify-between mt-auto relative z-10 border-t border-white border-opacity-10 pt-4">
+                <div>
+                  <div class="text-sm font-bold text-slate-200">Gamperaliya (ගම්පෙරළිය)</div>
+                  <div class="text-xs text-brand-green font-extrabold">Rs. 1,250 <span class="text-slate-400 line-through text-[10px] font-normal">Rs. 1,500</span></div>
+                </div>
+                <button onclick="addToCart(1)" class="p-2.5 bg-brand-orange hover:bg-amber-600 rounded-xl text-white transition-colors" aria-label="Add Gamperaliya to Cart">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRUST BADGES -->
+    <section class="bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors">
+      <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
+          <div class="flex flex-col items-center gap-3 p-4">
+            <div class="p-3 bg-brand-orange bg-opacity-10 text-brand-orange rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10M13 16h2.586a1 1 0 00.707-.293l3.707-3.707a1 1 0 00.293-.707V13M13 16H3M16.5 13.5H21" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg">Island-wide Fast Delivery</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">Delivery within 2 to 4 days across all 25 districts in Sri Lanka.</p>
+          </div>
+          
+          <div class="flex flex-col items-center gap-3 p-4">
+            <div class="p-3 bg-brand-green bg-opacity-10 text-brand-green rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg">Cash on Delivery Available</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">Pay safely right at your doorstep when you receive your books.</p>
+          </div>
+          
+          <div class="flex flex-col items-center gap-3 p-4">
+            <div class="p-3 bg-brand-yellow bg-opacity-10 text-amber-500 rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg">24/7 Dedicated Support</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">Reach out to us on WhatsApp, call, or email anytime for help.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATEGORIES GRID SECTION -->
+    <section class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-black font-heading tracking-tight">Explore Our Popular Categories</h2>
+        <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">We stock an incredible range of local and international books tailored for every type of reader.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="categories-container">
+        <!-- Categories will be generated dynamically -->
+      </div>
+    </section>
+
+    <!-- 6. DYNAMIC BEST SELLERS SECTION -->
+    <section class="bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 transition-colors py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row justify-between items-end gap-4 mb-10 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-brand-orange text-xs font-bold tracking-widest uppercase">Lankabooks Favorites</span>
+            <h2 class="text-3xl font-black font-heading mt-1">Trending Bestsellers</h2>
+          </div>
+          <a href="shop.html" class="inline-flex items-center gap-2 text-brand-orange hover:text-amber-600 font-bold group">
+            <span>View All Books</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="bestsellers-container">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LOCAL AUTHOR SPOTLIGHT -->
+    <section class="max-w-7xl mx-auto px-4 py-20 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800">
+        <!-- Deco circle -->
+        <div class="absolute -bottom-10 -right-10 w-64 h-64 rounded-full bg-brand-orange opacity-10 blur-2xl"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <div class="lg:col-span-4 flex justify-center">
+            <!-- Author Graphic/Portrait Mockup -->
+            <div class="relative">
+              <div class="absolute inset-0 bg-brand-orange rounded-2xl transform rotate-3 scale-95 opacity-20"></div>
+              <div class="w-64 h-72 bg-gradient-to-tr from-slate-900 to-slate-800 rounded-2xl p-6 flex flex-col justify-end text-center relative border border-slate-700 shadow-lg">
+                <div class="absolute top-6 left-6 text-brand-yellow font-black font-heading text-4xl">🇱🇰</div>
+                <div class="text-white font-heading font-black text-xl mb-1">MARTIN WICKRAMASINGHE</div>
+                <div class="text-brand-orange text-xs font-bold tracking-widest">KOGGALA MAHASARA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-6 text-center lg:text-left">
+            <span class="text-brand-orange text-xs font-black tracking-widest uppercase">Local Author Spotlight</span>
+            <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-800 dark:text-white leading-tight">Father of Modern Sinhala Literature</h2>
+            <p class="text-slate-650 dark:text-slate-450 leading-relaxed text-sm md:text-base">
+              Martin Wickramasinghe was a legendary Sri Lankan novelist and intellectual who reshaped our literary landscape. His stories beautifully capture the rural realism, southern seaside heritage, and cultural shifts of Sri Lanka. Discover his masterworks like <span class="italic font-semibold">Gamperaliya</span> and <span class="italic font-semibold">Madol Doova</span>, available right here at Lankabooks.lk in high quality.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+              <a href="book-details.html?id=1" class="px-6 py-3 bg-brand-orange hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all">Buy Gamperaliya</a>
+              <a href="shop.html?search=Wickramasinghe" class="px-6 py-3 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold rounded-xl transition-all">Browse His Books</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. REVIEWS/TESTIMONIALS SLIDER -->
+    <section class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-brand-orange text-xs font-bold tracking-widest uppercase">Client Feedback</span>
+          <h2 class="text-3xl font-black font-heading mt-1">What Sri Lankan Readers Say</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md flex flex-col justify-between border border-slate-100 dark:border-slate-750">
+            <div class="flex flex-col gap-4">
+              <!-- Rating Stars -->
+              <div class="flex gap-1 text-brand-yellow">
+                ★★★★★
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">
+                "Poth tika dawas dekak yaddi hambuna, packinguth supiri. Novels set ekath ekka child books tikak gaththa mage lamayata. Genuine prices thiyenne. Recommended store!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <div class="h-10 w-10 bg-brand-orange bg-opacity-20 text-brand-orange font-black rounded-full flex items-center justify-center font-heading text-sm">
+                AR
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Amal Rathnayake</h4>
+                <p class="text-[10px] text-slate-400">Colombo, Sri Lanka</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md flex flex-col justify-between border border-slate-100 dark:border-slate-750">
+            <div class="flex flex-col gap-4">
+              <!-- Rating Stars -->
+              <div class="flex gap-1 text-brand-yellow">
+                ★★★★★
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">
+                "Finding BL Novels and Wattpad books in Sri Lanka is very hard, but Lankabooks.lk has a wonderful selection. Shipping is fast and customer care is super friendly!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <div class="h-10 w-10 bg-brand-green bg-opacity-20 text-brand-green font-black rounded-full flex items-center justify-center font-heading text-sm">
+                SP
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Sanduni Perera</h4>
+                <p class="text-[10px] text-slate-400">Kandy, Sri Lanka</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md flex flex-col justify-between border border-slate-100 dark:border-slate-750">
+            <div class="flex flex-col gap-4">
+              <!-- Rating Stars -->
+              <div class="flex gap-1 text-brand-yellow">
+                ★★★★★
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">
+                "Mage AL exams walata ona karana Biology past papers guides set ekama gaththa. Sarasavi price ekatama badu gedaratama awa. Athanathawatama supiri website ekak."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <div class="h-10 w-10 bg-indigo-500 bg-opacity-20 text-indigo-500 font-black rounded-full flex items-center justify-center font-heading text-sm">
+                KD
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Kasun De Silva</h4>
+                <p class="text-[10px] text-slate-400">Galle, Sri Lanka</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PREMIUM NEWSLETTER -->
+    <section class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 rounded-3xl p-8 md:p-12 text-center text-white border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-brand-orange opacity-10 blur-2xl"></div>
+        <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-brand-green opacity-10 blur-2xl"></div>
+        
+        <div class="max-w-xl mx-auto flex flex-col gap-6 relative z-10">
+          <span class="text-brand-orange text-xs font-bold tracking-widest uppercase">Subscribe & Save</span>
+          <h2 class="text-3xl sm:text-4xl font-black font-heading">Get 10% Off Your First Order</h2>
+          <p class="text-slate-400 text-sm md:text-base leading-relaxed">Sign up to our exclusive newsletter to receive new book release updates, local bestsellers spotlights, and secret discount coupons.</p>
+          
+          <form onsubmit="event.preventDefault(); showToast('🎉 Welcome to Lankabooks club! Check your inbox for the 10% coupon.', 'success'); this.reset();" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" required placeholder="Enter your email address..." class="flex-grow px-5 py-3.5 bg-slate-900 border border-slate-800 focus:outline-none focus:border-brand-orange rounded-xl text-sm font-medium">
+            <button type="submit" class="bg-gradient-to-r from-brand-orange to-amber-600 hover:from-amber-600 hover:to-brand-orange text-white font-bold px-8 py-3.5 rounded-xl transition-all shadow-md active:scale-95 text-sm">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. PREMIUM FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- About segment -->
+        <div class="flex flex-col gap-4">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain">
+            <span class="text-lg font-black font-heading text-white tracking-wider">LANKABOOKS.LK</span>
+          </a>
+          <p class="text-xs leading-relaxed">Sri Lanka's No. 1 Online Bookstore, offering an incredible catalog of novels, BL novels, child books, fantasy, educational guides, self help, and 18+ novels at unmatched prices.</p>
+          <div class="text-brand-orange font-bold text-xs">"Sri Lanka's No1 Online bookstore"</div>
+        </div>
+
+        <!-- Links segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Useful Links</h4>
+          <ul class="flex flex-col gap-2 text-xs">
+            <li><a href="index.html" class="hover:text-brand-orange transition-colors">Home Page</a></li>
+            <li><a href="shop.html" class="hover:text-brand-orange transition-colors">Browse Bookstore</a></li>
+            <li><a href="about.html" class="hover:text-brand-orange transition-colors">About Us</a></li>
+            <li><a href="about.html#faq-section" class="hover:text-brand-orange transition-colors">Frequently Asked Questions (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Categories</h4>
+          <ul class="grid grid-cols-2 gap-2 text-xs">
+            <li><a href="shop.html?category=Novels" class="hover:text-brand-orange transition-colors">Novels</a></li>
+            <li><a href="shop.html?category=BL%20Novels" class="hover:text-brand-orange transition-colors">BL Novels</a></li>
+            <li><a href="shop.html?category=Self%20help" class="hover:text-brand-orange transition-colors">Self Help</a></li>
+            <li><a href="shop.html?category=Fiction" class="hover:text-brand-orange transition-colors">Fiction</a></li>
+            <li><a href="shop.html?category=Wattpad" class="hover:text-brand-orange transition-colors">Wattpad</a></li>
+            <li><a href="shop.html?category=Fantasy" class="hover:text-brand-orange transition-colors">Fantasy</a></li>
+            <li><a href="shop.html?category=Study%20Materials" class="hover:text-brand-orange transition-colors">Study Guides</a></li>
+            <li><a href="shop.html?category=Child%20Books" class="hover:text-brand-orange transition-colors">Child Books</a></li>
+            <li><a href="shop.html?category=18%2B" class="hover:text-brand-orange transition-colors">18+ Books</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact segment -->
+        <div class="flex flex-col gap-3 text-xs">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Get in Touch</h4>
+          <p>📍 No. 245, Galle Road, Colombo 03, Sri Lanka.</p>
+          <p>📞 Phone: +94 11 234 5678</p>
+          <p>💬 WhatsApp: +94 77 123 4567</p>
+          <p>✉️ Email: support@lankabooks.lk</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom segment -->
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <p>&copy; 2026 Lankabooks.lk. All rights reserved.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+          <span>•</span>
+          <span class="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DATA & SCRIPTS -->
+  <script src="js/books-data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- POPULATE PAGE DYNAMIC CONTENT -->
+  <script>
+    // 1. Hero Subtitle Typing Animation Effect
+    const words = [
+      "Sinhala and English Novels...",
+      "Trending BL Novels...",
+      "Powerful Self Help Books...",
+      "Exciting Fantasy Adventures...",
+      "School & Exam Study Materials...",
+      "Sybil Wettasinghe's Children's Books...",
+      "Mature 18+ Novels..."
+    ];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const textTarget = document.querySelector('#hero-subtitle');
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      let currentText = isDeleting 
+        ? currentWord.substring(0, charIndex - 1) 
+        : currentWord.substring(0, charIndex + 1);
+      
+      textTarget.innerHTML = `Find <span class="text-brand-orange font-bold">${currentText}</span><span class="typing-cursor border-brand-orange">&nbsp;</span>`;
+      
+      if (!isDeleting) {
+        charIndex++;
+      } else {
+        charIndex--;
+      }
+
+      let speed = isDeleting ? 30 : 60;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 2500; // pause at full word
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 500; // pause before starting next word
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    
+    // Start typing on DOM ready
+    setTimeout(typeEffect, 1000);
+
+    // 2. Load Categories Dynamic Grid
+    const categoriesList = [
+      { name: "Novels", icon: "📖", color: "from-orange-500 to-amber-600", desc: "Local bestsellers" },
+      { name: "BL Novels", icon: "🌸", color: "from-pink-500 to-rose-600", desc: "Tender romance tales" },
+      { name: "Self help", icon: "🧠", color: "from-teal-500 to-emerald-600", desc: "Mind & productivity" },
+      { name: "Fiction", icon: "✨", color: "from-purple-500 to-indigo-600", desc: "Award-winning satire" },
+      { name: "Wattpad", icon: "📱", color: "from-sky-500 to-blue-600", desc: "Digital sensations" },
+      { name: "Fantasy", icon: "🐉", color: "from-red-500 to-orange-600", desc: "Magic & wizardry" },
+      { name: "Study Materials", icon: "🎓", color: "from-blue-600 to-indigo-700", desc: "Exam past papers" },
+      { name: "Child Books", icon: "🧸", color: "from-yellow-400 to-amber-500", desc: "Vibrant illustrations" },
+      { name: "18+", icon: "🔞", color: "from-stone-600 to-neutral-800", desc: "Mature relationships" }
+    ];
+
+    const categoriesContainer = document.getElementById('categories-container');
+    if (categoriesContainer) {
+      categoriesContainer.innerHTML = categoriesList.map(cat => `
+        <a href="shop.html?category=${encodeURIComponent(cat.name)}" class="group relative overflow-hidden rounded-2xl p-5 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-750 shadow hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between min-h-[140px]">
+          <!-- Background accent hover gradient -->
+          <div class="absolute inset-0 bg-gradient-to-br ${cat.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
+          
+          <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-gradient-to-br ${cat.color} text-lg text-white shadow-md">
+            ${cat.icon}
+          </div>
+          
+          <div class="mt-4">
+            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100 group-hover:text-brand-orange transition-colors">${cat.name}</h3>
+            <p class="text-[10px] text-slate-400 dark:text-slate-400 font-medium">${cat.desc}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // 3. Load Featured Book Bestsellers (4 items)
+    const bestsellersContainer = document.getElementById('bestsellers-container');
+    if (bestsellersContainer && window.books) {
+      // Pick 4 high rated books across different categories
+      const featured = window.books.filter(b => b.rating >= 4.8 && b.id !== 10).slice(0, 4);
+      
+      bestsellersContainer.innerHTML = featured.map(book => {
+        const offPercentage = Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100);
+        return `
+          <div class="group relative bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-750 rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <!-- Badge -->
+            <span class="absolute top-4 left-4 bg-brand-red text-white text-[9px] font-black px-2 py-0.5 rounded shadow z-10">${offPercentage}% OFF</span>
+            
+            <!-- Book Spine Visualizer -->
+            <div class="h-56 bg-slate-50 dark:bg-slate-900 rounded-xl relative flex items-center justify-center p-4 mb-4 select-none overflow-hidden book-container">
+              <a href="book-details.html?id=${book.id}" class="w-24 h-36 relative book-cover-3d bg-gradient-to-br ${book.coverColor} rounded shadow-lg text-white p-2.5 flex flex-col justify-between border border-white border-opacity-10">
+                <div class="book-spine-3d"></div>
+                <div class="border border-white border-opacity-15 rounded p-1 h-full flex flex-col justify-between text-center">
+                  <span class="text-[5px] text-slate-300 tracking-wider">LANKABOOKS</span>
+                  <span class="font-heading font-black text-[9px] uppercase leading-tight line-clamp-3">${book.coverText}</span>
+                  <span class="text-[5px] text-brand-yellow font-medium truncate">${book.author.split(' ')[0]}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Meta info -->
+            <div>
+              <span class="text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-350 px-2 py-0.5 rounded font-bold uppercase tracking-wider">${book.category}</span>
+              <a href="book-details.html?id=${book.id}" class="block mt-2 font-bold font-heading text-slate-800 dark:text-slate-100 hover:text-brand-orange transition-colors line-clamp-1">${book.title}</a>
+              <div class="text-xs text-slate-450 dark:text-slate-400 mt-0.5">By ${book.author}</div>
+              
+              <!-- Review stars -->
+              <div class="flex items-center gap-1 mt-2">
+                <span class="text-brand-yellow text-xs">★</span>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${book.rating}</span>
+                <span class="text-[10px] text-slate-400">(${book.reviewsCount} reviews)</span>
+              </div>
+            </div>
+
+            <!-- Price and CTA -->
+            <div class="border-t border-slate-50 dark:border-slate-700 mt-4 pt-3 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm font-extrabold text-brand-green font-heading">Rs. ${book.price.toLocaleString()}</span>
+                <span class="text-[10px] text-slate-400 line-through">Rs. ${book.originalPrice.toLocaleString()}</span>
+              </div>
+              
+              <button onclick="addToCart(${book.id})" class="w-full flex items-center justify-center gap-2 py-2 px-4 bg-brand-orange hover:bg-amber-600 rounded-xl text-white font-bold text-xs transition-colors active:scale-95 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

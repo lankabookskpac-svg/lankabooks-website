@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Contact | Lankabooks.lk</title>
+  <meta name="description" content="Discover the story of Lankabooks.lk, Sri Lanka's number one online bookstore. Contact us, ask questions, or send us a direct message.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#f47b20',
+              green: '#009e49',
+              red: '#e31b23',
+              yellow: '#fff200',
+              slate: '#0f172a',
+              charcoal: '#1e242b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- TOP MARQUEE TICKER BAR -->
+  <div class="bg-gradient-to-r from-brand-orange via-brand-yellow to-brand-green text-slate-950 text-xs font-bold py-2 overflow-hidden shadow-sm relative z-50">
+    <div class="flex whitespace-nowrap animate-[marquee_25s_linear_infinite] gap-12 select-none">
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+      <span>🇱🇰 SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+      <span>📦 CASH ON DELIVERY AVAILABLE ISLAND-WIDE</span>
+      <span>🚚 FREE DELIVERY FOR ORDERS ABOVE RS. 5,000</span>
+      <span>📚 ALL POPULAR CATEGORIES AVAILABLE</span>
+      <span>📞 WHATSAPP SUPPORT: +94 77 123 4567</span>
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <!-- Tier 1: Logo & Actions -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-150 dark:border-slate-800 border-opacity-40">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-black font-heading tracking-wider bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent group-hover:from-brand-orange group-hover:to-brand-orange transition-all">LANKABOOKS.LK</span>
+            <span class="text-[8px] font-bold text-brand-orange dark:text-brand-yellow leading-none tracking-widest">SRI LANKA'S NO.1 ONLINE BOOKSTORE</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Live Search Bar (Desktop) -->
+          <div class="hidden md:block w-64 relative">
+            <input type="text" placeholder="Search books, authors..." class="global-search-input w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-100 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 absolute left-3.5 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400 transition-colors" aria-label="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 117.07 0 5 5 0 01-7.07 0z" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Shopping Cart Icon -->
+          <a href="checkout.html" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-655 dark:text-slate-350 transition-colors relative" aria-label="Shopping Cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-count" class="absolute top-0 right-0 bg-brand-orange text-white text-[9px] font-black h-4.5 w-4.5 flex items-center justify-center rounded-full shadow hidden">0</span>
+          </a>
+
+          <!-- Mobile Menu Drawer Toggle -->
+          <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-705 transition-colors" aria-label="Open Navigation Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 2: Unified Navigation row -->
+    <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-6 h-10 font-bold text-xs uppercase tracking-wider text-slate-650 dark:text-slate-400">
+        <a href="index.html" class="hover:text-brand-orange transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange transition-colors">Shop</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange transition-colors">Publish Your Book</a>
+        <a href="about.html" class="text-brand-orange font-black transition-colors">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu (Slide-in) -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex justify-end translate-x-full transition-transform duration-300">
+    <div class="w-80 max-w-[85vw] bg-white dark:bg-slate-900 h-full p-6 shadow-2xl flex flex-col gap-6">
+      
+      <!-- Top header of drawer -->
+      <div class="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-4">
+        <span class="text-lg font-black font-heading text-slate-800 dark:text-slate-100">NAVIGATION</span>
+        <button id="close-mobile-menu" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex flex-col gap-4 font-bold text-lg">
+        <a href="index.html" class="hover:text-brand-orange pl-2 transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-brand-orange pl-2 transition-colors">Shop Catalog</a>
+        <a href="new-arrivals.html" class="hover:text-brand-orange pl-2 transition-colors">New Arrivals</a>
+        <a href="categories.html" class="hover:text-brand-orange pl-2 transition-colors">Categories</a>
+        <a href="authors.html" class="hover:text-brand-orange pl-2 transition-colors">Authors</a>
+        <a href="offers.html" class="hover:text-brand-orange pl-2 transition-colors">Offers</a>
+        <a href="publish.html" class="hover:text-brand-orange pl-2 transition-colors">Publish Your Book</a>
+        <a href="about.html" class="text-brand-orange border-l-4 border-brand-orange pl-2">About</a>
+        <a href="about.html#contact-section" class="hover:text-brand-orange pl-2 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ABOUT & CONTACT PANES -->
+  <main class="flex-grow flex flex-col gap-16 py-12 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section 1: Visual narrative and story of bookstore -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span class="text-brand-orange text-xs font-black tracking-widest uppercase">Our Narrative</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-slate-850 dark:text-white leading-tight">Sri Lanka's No.1 Online Bookstore</h1>
+        
+        <!-- Slogan banner -->
+        <div class="bg-gradient-to-r from-brand-orange/15 via-brand-yellow/10 to-transparent p-4 rounded-2xl border-l-4 border-brand-orange text-sm font-extrabold text-brand-orange">
+          "Sri Lanka's No1 Online bookstore"
+        </div>
+
+        <p class="text-sm text-slate-600 dark:text-slate-350 leading-relaxed font-medium">
+          Lankabooks.lk was created with a very simple yet powerful purpose: to bring the joy of reading directly to the doorsteps of readers all across Sri Lanka. In a country rich with literary heritage, we noticed that finding specific categories like high-quality novels, tender BL novels, self-improvement books, Wattpad digital paperbacks, and children's literature with beautiful illustrations could sometimes be extremely difficult, particularly outside major cities.
+        </p>
+
+        <p class="text-sm text-slate-600 dark:text-slate-350 leading-relaxed font-medium">
+          To solve this, we compiled a premium and extensive catalog of books. Partnering with major Sri Lankan publishing networks and international distribution lines, we now deliver thousands of books across all 25 districts in Sri Lanka with secure Cash on Delivery and direct WhatsApp support.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 flex justify-center">
+        <!-- Floating Stack art frame -->
+        <div class="relative max-w-sm w-full animate-float">
+          <div class="absolute inset-0 bg-gradient-to-tr from-brand-orange to-brand-green opacity-20 blur-2xl rounded-3xl"></div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-3xl p-8 shadow-xl relative z-10 flex flex-col gap-6 text-center">
+            
+            <div class="flex items-center justify-center gap-3">
+              <span class="text-3xl">🇱🇰</span>
+              <h3 class="font-heading font-black text-xl text-slate-805 dark:text-white">Lankabooks Pillars</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-2xl flex flex-col items-center gap-2">
+                <span class="text-xl">📦</span>
+                <span class="font-bold text-slate-800 dark:text-white">25 Districts</span>
+                <span class="text-[10px] text-slate-400">Island-wide COD</span>
+              </div>
+
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-2xl flex flex-col items-center gap-2">
+                <span class="text-xl">💬</span>
+                <span class="font-bold text-slate-800 dark:text-white">24/7 Support</span>
+                <span class="text-[10px] text-slate-400">Direct WhatsApp</span>
+              </div>
+
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-2xl flex flex-col items-center gap-2">
+                <span class="text-xl">✨</span>
+                <span class="font-bold text-slate-800 dark:text-white">Premium Quality</span>
+                <span class="text-[10px] text-slate-400">Original Prints</span>
+              </div>
+
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-2xl flex flex-col items-center gap-2">
+                <span class="text-xl">🛡️</span>
+                <span class="font-bold text-slate-800 dark:text-white">Safe Payment</span>
+                <span class="text-[10px] text-slate-400">Simulated/Doorstep</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Section 2: Interactive FAQ Accordion -->
+    <section class="flex flex-col gap-8 max-w-4xl w-full mx-auto" id="faq-section">
+      <div class="text-center">
+        <span class="text-brand-orange text-xs font-black tracking-widest uppercase">FAQ Support</span>
+        <h2 class="text-3xl font-black font-heading mt-1">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        
+        <!-- Accordion 1 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl shadow-sm transition-colors overflow-hidden">
+          <button class="w-full flex items-center justify-between p-5 font-bold font-heading text-left text-sm text-slate-800 dark:text-white hover:text-brand-orange transition-colors focus:outline-none" onclick="toggleFaq(this)">
+            <span>🚚 How long does island-wide shipping take in Sri Lanka?</span>
+            <span class="faq-icon transform transition-transform font-bold text-lg text-slate-400 font-sans">+</span>
+          </button>
+          <div class="faq-pane max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="p-5 pt-0 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+              We process orders within 24 hours. Delivery inside the Western Province (Colombo, Gampaha, Kalutara districts) usually takes 1 to 2 business days. For all other outer districts, it takes 2 to 4 business days. You will receive WhatsApp tracking updates when the courier departs.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl shadow-sm transition-colors overflow-hidden">
+          <button class="w-full flex items-center justify-between p-5 font-bold font-heading text-left text-sm text-slate-800 dark:text-white hover:text-brand-orange transition-colors focus:outline-none" onclick="toggleFaq(this)">
+            <span>💰 Can I pay using Bank Transfer or Cash on Delivery (COD)?</span>
+            <span class="faq-icon transform transition-transform font-bold text-lg text-slate-400 font-sans">+</span>
+          </button>
+          <div class="faq-pane max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="p-5 pt-0 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+              Yes, absolutely! We highly support Cash on Delivery (COD) so that you can pay securely in LKR when our courier hands over the books at your doorstep. We also support direct Bank Transfer. Simply select the option at checkout, transfer the funds, and WhatsApp us the payment screenshot to verify!
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl shadow-sm transition-colors overflow-hidden">
+          <button class="w-full flex items-center justify-between p-5 font-bold font-heading text-left text-sm text-slate-800 dark:text-white hover:text-brand-orange transition-colors focus:outline-none" onclick="toggleFaq(this)">
+            <span>📦 What is your policy for damaged books?</span>
+            <span class="faq-icon transform transition-transform font-bold text-lg text-slate-400 font-sans">+</span>
+          </button>
+          <div class="faq-pane max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="p-5 pt-0 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+              We take pride in packaging our books securely using bubble wrap and robust cardboard frames to prevent shipping damage. However, in the rare event that a book arrives with print errors or structural damage, please take photos and contact us on WhatsApp (+94 77 123 4567) within 48 hours. We will send a free replacement immediately!
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-2xl shadow-sm transition-colors overflow-hidden">
+          <button class="w-full flex items-center justify-between p-5 font-bold font-heading text-left text-sm text-slate-800 dark:text-white hover:text-brand-orange transition-colors focus:outline-none" onclick="toggleFaq(this)">
+            <span>📚 Do you sell bulk educational study guides or kids books?</span>
+            <span class="faq-icon transform transition-transform font-bold text-lg text-slate-400 font-sans">+</span>
+          </button>
+          <div class="faq-pane max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="p-5 pt-0 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+              Yes! We stock various G.C.E. Advanced Level and Ordinary Level past paper guidebooks, along with Sybil Wettasinghe's iconic illustrated books for children. For large-scale educational donations, school libraries, or wholesale orders, please contact our business cell directly for custom price structures.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Contact Cards Grid & Feedback Form -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Contact details (lg:col-span-5) -->
+      <div class="lg:col-span-5 flex flex-col gap-6 w-full">
+        <h2 class="text-2xl font-black font-heading text-slate-850 dark:text-white">Get in Touch</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Have inquiries regarding stock, custom listings, or bulk discounts? Contact us directly or visit our office headquarters.</p>
+        
+        <div class="grid grid-cols-1 gap-4 text-xs font-semibold text-slate-700 dark:text-slate-350">
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-colors">
+            <span class="h-10 w-10 flex items-center justify-center rounded-xl bg-brand-orange bg-opacity-10 text-brand-orange text-lg">📞</span>
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Hotline support</div>
+              <div class="text-slate-850 dark:text-white font-extrabold text-sm mt-0.5">+94 11 234 5678</div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-colors">
+            <span class="h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-500 bg-opacity-10 text-emerald-500 text-lg">💬</span>
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">WhatsApp support</div>
+              <a href="https://wa.me/94771234567" target="_blank" class="text-emerald-500 hover:underline font-extrabold text-sm mt-0.5 block">+94 77 123 4567</a>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-colors">
+            <span class="h-10 w-10 flex items-center justify-center rounded-xl bg-blue-500 bg-opacity-10 text-blue-500 text-lg">✉️</span>
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Email Inquiry</div>
+              <div class="text-slate-850 dark:text-white font-extrabold text-sm mt-0.5">support@lankabooks.lk</div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-150 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-colors">
+            <span class="h-10 w-10 flex items-center justify-center rounded-xl bg-indigo-500 bg-opacity-10 text-indigo-500 text-lg">📍</span>
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Headquarters Office</div>
+              <div class="text-slate-850 dark:text-white font-extrabold text-sm mt-0.5">No. 245, Galle Road, Colombo 03, Sri Lanka.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback contact form (lg:col-span-7) -->
+      <div id="contact-section" class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm transition-colors w-full">
+        <h2 class="text-2xl font-black font-heading text-slate-850 dark:text-white mb-2">Send Us a Message</h2>
+        <p class="text-xs text-slate-450 dark:text-slate-400 mb-6 font-medium">Leave your message here and our support representatives will contact you via phone or email within 12 hours.</p>
+        
+        <form onsubmit="event.preventDefault(); showToast('✉️ Feedback submitted successfully! We will contact you soon.', 'success'); this.reset();" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Full Name</label>
+              <input type="text" required placeholder="E.g., Amal R." class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-850 dark:text-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Email address</label>
+              <input type="email" required placeholder="E.g., amal@example.com" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-850 dark:text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Subject Category</label>
+            <select required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-bold text-slate-850 dark:text-white">
+              <option value="" disabled selected>Select subject theme</option>
+              <option value="delivery">Delivery Status Inquiry</option>
+              <option value="stock">Book Stock Inquiries</option>
+              <option value="payment">Payment Issues</option>
+              <option value="feedback">Corporate Feedback / Bulk Order</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Message / Inquiry Details</label>
+            <textarea required rows="4" placeholder="How can Lankabooks support help you today..." class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-orange text-sm font-medium text-slate-850 dark:text-white"></textarea>
+          </div>
+
+          <button type="submit" class="bg-gradient-to-r from-brand-orange to-amber-600 hover:from-amber-600 hover:to-brand-orange text-white font-bold p-3.5 rounded-xl text-center text-sm shadow-md active:scale-95 transition-all mt-2">
+            Submit Message
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- Mock Premium Map Layout Section -->
+    <section class="w-full flex flex-col gap-6">
+      <h2 class="text-2xl font-black font-heading text-slate-850 dark:text-white">Our Coordinates</h2>
+      <div class="h-80 w-full bg-slate-900 rounded-3xl border border-slate-800 shadow relative overflow-hidden flex items-center justify-center p-6 text-center select-none group">
+        <!-- Abstract maps lines SVG bg -->
+        <svg class="absolute inset-0 w-full h-full text-slate-800 opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="10%" y1="0%" x2="10%" y2="100%" stroke="currentColor" stroke-width="2"/>
+          <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="currentColor" stroke-width="4"/>
+          <line x1="90%" y1="0%" x2="90%" y2="100%" stroke="currentColor" stroke-width="2"/>
+          <line x1="0%" y1="30%" x2="100%" y2="30%" stroke="currentColor" stroke-width="2"/>
+          <line x1="0%" y1="60%" x2="100%" y2="60%" stroke="currentColor" stroke-width="4"/>
+          <line x1="0%" y1="90%" x2="100%" y2="90%" stroke="currentColor" stroke-width="2"/>
+          <circle cx="50%" cy="60%" r="60" fill="rgba(249, 115, 22, 0.05)" stroke="rgba(249, 115, 22, 0.2)" stroke-dasharray="5 5"/>
+        </svg>
+        
+        <!-- Animated Orange map pointer -->
+        <div class="relative z-10 flex flex-col items-center gap-3">
+          <div class="h-12 w-12 rounded-full bg-brand-orange bg-opacity-25 border-2 border-brand-orange text-white flex items-center justify-center text-xl font-heading animate-bounce shadow shadow-brand-orange/30">
+            📍
+          </div>
+          <div class="bg-slate-950 bg-opacity-80 p-4 rounded-2xl border border-slate-800 max-w-xs shadow-2xl backdrop-blur">
+            <h4 class="font-heading font-black text-white text-sm">Lankabooks HQ</h4>
+            <p class="text-[10px] text-slate-400 mt-1">No. 245, Galle Road, Colombo 03, Sri Lanka.</p>
+            <p class="text-[9px] text-brand-orange font-bold tracking-widest uppercase mt-2 select-none">Open Hours: 9:00 AM - 7:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PREMIUM FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- About segment -->
+        <div class="flex flex-col gap-4">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img src="assets/logo.png" alt="Lankabooks.lk Logo" class="h-10 w-auto object-contain">
+            <span class="text-lg font-black font-heading text-white tracking-wider">LANKABOOKS.LK</span>
+          </a>
+          <p class="text-xs leading-relaxed">Sri Lanka's No. 1 Online Bookstore, offering an incredible catalog of novels, BL novels, child books, fantasy, educational guides, self help, and 18+ novels at unmatched prices.</p>
+          <div class="text-brand-orange font-bold text-xs">"Sri Lanka's No1 Online bookstore"</div>
+        </div>
+
+        <!-- Links segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Useful Links</h4>
+          <ul class="flex flex-col gap-2 text-xs">
+            <li><a href="index.html" class="hover:text-brand-orange transition-colors">Home Page</a></li>
+            <li><a href="shop.html" class="hover:text-brand-orange transition-colors">Browse Bookstore</a></li>
+            <li><a href="about.html" class="hover:text-brand-orange transition-colors">About Us</a></li>
+            <li><a href="about.html#faq-section" class="hover:text-brand-orange transition-colors">Frequently Asked Questions (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories segment -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Categories</h4>
+          <ul class="grid grid-cols-2 gap-2 text-xs">
+            <li><a href="shop.html?category=Novels" class="hover:text-brand-orange transition-colors">Novels</a></li>
+            <li><a href="shop.html?category=BL%20Novels" class="hover:text-brand-orange transition-colors">BL Novels</a></li>
+            <li><a href="shop.html?category=Self%20help" class="hover:text-brand-orange transition-colors">Self Help</a></li>
+            <li><a href="shop.html?category=Fiction" class="hover:text-brand-orange transition-colors">Fiction</a></li>
+            <li><a href="shop.html?category=Wattpad" class="hover:text-brand-orange transition-colors">Wattpad</a></li>
+            <li><a href="shop.html?category=Fantasy" class="hover:text-brand-orange transition-colors">Fantasy</a></li>
+            <li><a href="shop.html?category=Study%20Materials" class="hover:text-brand-orange transition-colors">Study Guides</a></li>
+            <li><a href="shop.html?category=Child%2520Books" class="hover:text-brand-orange transition-colors">Child Books</a></li>
+            <li><a href="shop.html?category=18%2B" class="hover:text-brand-orange transition-colors">18+ Books</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact segment -->
+        <div class="flex flex-col gap-3 text-xs">
+          <h4 class="text-white font-bold font-heading text-sm uppercase tracking-wider">Get in Touch</h4>
+          <p>📍 No. 245, Galle Road, Colombo 03, Sri Lanka.</p>
+          <p>📞 Phone: +94 11 234 5678</p>
+          <p>💬 WhatsApp: +94 77 123 4567</p>
+          <p>✉️ Email: support@lankabooks.lk</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom segment -->
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+        <p>&copy; 2026 Lankabooks.lk. All rights reserved.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+          <span>•</span>
+          <span class="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/books-data.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- ACCORDION CONTROLLER -->
+  <script>
+    function toggleFaq(button) {
+      const pane = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+      
+      const isOpen = pane.style.maxHeight && pane.style.maxHeight !== '0px';
+
+      // Close all other panels first
+      const allPanes = document.querySelectorAll('.faq-pane');
+      const allIcons = document.querySelectorAll('.faq-icon');
+      
+      allPanes.forEach(p => p.style.maxHeight = '0px');
+      allIcons.forEach(i => {
+        i.textContent = '+';
+        i.classList.remove('rotate-45');
+      });
+
+      if (!isOpen) {
+        pane.style.maxHeight = pane.scrollHeight + 'px';
+        icon.textContent = '×';
+        icon.classList.add('rotate-45');
+      }
+    }
+  </script>
+</body>
+</html>
